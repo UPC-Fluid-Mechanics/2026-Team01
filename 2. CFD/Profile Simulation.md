@@ -230,12 +230,13 @@ The medium-run force history is in [Forces_C2_medium.csv](./Data/Forces_C2_mediu
 
 ### Averaging the force history
 
-The C2 function reads the last 200 records to leave out the initial part of the force history. For this file, that is the data with time values from 801 to 1000. For each force component, it calculates the arithmetic mean and twice the sample standard deviation:
+The C2 function reads the last 200 records to leave out the initial part of the force history. For this file, that is the data with time values from 801 to 1000. It calculates the arithmetic means of the `TOTAL_FORCE_X` and `TOTAL_FORCE_Y` columns and twice the sample standard deviation:
 
 $$
-F_x=\overline{\texttt{TOTAL\_FORCE\_X}},\qquad
-F_y=\overline{\texttt{TOTAL\_FORCE\_Y}},
+F_x=\overline{F_{x,i}},\qquad
+F_y=\overline{F_{y,i}},
 $$
+
 $$
 F_{x,\mathrm{err}}=2s_x,\qquad
 F_{y,\mathrm{err}}=2s_y.
@@ -271,6 +272,7 @@ L=(0.006805152)(0.9938666)
  -(0.000455017)(0.1105854)
 =0.006713095\ \mathrm{N},
 $$
+
 $$
 D=(0.000455017)(0.9938666)
  +(0.006805152)(0.1105854)
@@ -299,6 +301,7 @@ $$
 A=cb=0.0003325193732\ \mathrm{m^2},\qquad
 q=\frac12\rho U^2=41.30677\ \mathrm{Pa},
 $$
+
 $$
 qA=\frac12\rho U^2cb=0.01373530\ \mathrm{N}.
 $$
@@ -442,7 +445,7 @@ The mesh-log counts taken from one spanwise symmetry patch (`ZMin_fluidRegion_Ex
 | Medium | 79,778 | 1.000000 |
 | Fine | 152,492 | 0.723299 |
 
-The matching `ZMax_fluidRegion_External` counts were not added a second time. The refinement ratios are $r_{21}=h_m/h_f=1.382554$ and $r_{32}=h_c/h_m=1.411227$. For each coefficient $\phi$, the C2 procedure uses the three-grid differences $\epsilon_{21}=\phi_m-\phi_f$ and $\epsilon_{32}=\phi_c-\phi_m$, then iterates the apparent order $p$ with relaxation factor 0.5 and tolerance $10^{-4}$. With $s=\operatorname{sign}(\epsilon_{32}/\epsilon_{21})$, the iteration is:
+The matching `ZMax_fluidRegion_External` counts were not added a second time. The refinement ratios are $r_{21}=h_m/h_f=1.382554$ and $r_{32}=h_c/h_m=1.411227$. For each coefficient $\phi$, the C2 procedure uses the three-grid differences $\epsilon_{21}=\phi_m-\phi_f$ and $\epsilon_{32}=\phi_c-\phi_m$, then iterates the apparent order $p$ with relaxation factor 0.5 and tolerance $10^{-4}$. With $s=\mathrm{sign}(\epsilon_{32}/\epsilon_{21})$, the iteration is:
 
 $$
 p^{(k+1)}=\frac{1}{2}p^{(k)}
