@@ -4,7 +4,7 @@
 
 This report documents the D1-D4 rotor design, the CFD geometry and setup, and the results for four fixed-flow operating points of the Noctua NF-A12x25-inspired fan. The surrounding axisymmetric fluid domain follows the approach shown in the C4 axial-fan exercise, with dimensions adapted to the project.
 
-The four simulated flow rates were 35.0, 55.0, 70.0, and 77.0 m³/h, at 2000 rpm. The measured experimental and D1 design curves provide the comparison references. The 77.0 m³/h result is inconsistent with those references and is treated as nonphysical in this report.
+The four simulated flow rates were 35.0, 55.0, 70.0, and 77.0 m³/h, at 2000 rpm. The NF-A12x25 manufacturer pressure-flow curve, from which the D1-D4 design point was selected, is the comparison reference. The Experimental notebook documents a proposed test plan, but [PROJECT.md](../PROJECT.md) states that no measurements have been taken. The 77.0 m³/h CFD result is inconsistent with the reference curve and is treated as nonphysical in this report.
 
 ## Rotor design adopted from D1-D4
 
@@ -132,49 +132,21 @@ A mesh-refinement sensitivity study was not part of this simulation; including o
 
 ## Operating conditions and reference data
 
-### Experimental comparison points
+### Manufacturer curve and experimental test plan
 
-The experimental team supplied the following fan-static-pressure and flow data. The nozzle pressure drop belongs to the experimental flow-measurement setup. The experimental table does not state the test rotational speed; the comparison therefore assumes 2000 rpm, matching the D1 design speed.
-
-| \(Q\) (m³/h) | \(p_{fs}\) (Pa) | Nozzle \(\Delta p\) (Pa) | \(Re_d\) | \(u(p_f)\) | \(u(q_v)\) |
-|---:|---:|---:|---:|---:|---:|
-| 25.0 | 17.8 | 9.2 | 11,975 | 0.75% | 1.33% |
-| 35.0 | 16.5 | 17.8 | 16,649 | 0.78% | 1.25% |
-| 45.6 | 14.9 | 30.0 | 21,584 | 0.84% | 1.23% |
-| 55.0 | 13.2 | 43.4 | 25,947 | 0.93% | 1.22% |
-| 65.0 | 11.2 | 60.2 | 30,581 | 1.08% | 1.22% |
-| 70.0 | 10.1 | 69.7 | 32,895 | 1.19% | 1.22% |
-| 75.0 | 8.9 | 79.8 | 35,207 | 1.33% | 1.22% |
-| 77.0 | 8.4 | 84.1 | 36,132 | 1.41% | 1.22% |
-
-The original experimental table is included for traceability:
-
-![Experimental fan operating-point table](./Data/Experimental_Operating_Points.png)
-
-For the D1-D4 annular flow area \(A=\pi(0.054^2-0.026^2)=0.00703717\ \mathrm{m^2}\), the corresponding volume flows and mean axial velocities at the rotor annulus are:
-
-| Experimental \(Q\) (m³/h) | Target \(Q\) (m³/s) | Rotor-annulus mean \(V_x=Q/A\) (m/s) | Experimental \(p_{fs}\) to compare (Pa) |
-|---:|---:|---:|---:|
-| 25.0 | 0.006944 | 0.987 | 17.8 |
-| 35.0 | 0.009722 | 1.382 | 16.5 |
-| 45.6 | 0.012667 | 1.800 | 14.9 |
-| 55.0 | 0.015278 | 2.171 | 13.2 |
-| 65.0 | 0.018056 | 2.566 | 11.2 |
-| 70.0 | 0.019444 | 2.763 | 10.1 |
-| 75.0 | 0.020833 | 2.961 | 8.9 |
-| 77.0 | 0.021389 | 3.039 | 8.4 |
+The comparison reference is the NF-A12x25 manufacturer pressure-flow curve reproduced in [PROJECT.md, Section 3.2](../PROJECT.md). The detailed operating-point table in [Experimental.ipynb, Section 5.6](../3.%20Experimental/Experimental.ipynb) is part of the proposed test-bench plan. Its flow, chamber-pressure, nozzle-pressure, and Reynolds-number values are planned settings derived from the reference curve, not measurements of the redesigned rotor. The project records that no experimental measurements have been taken.
 
 ### Simulated cases and boundary conditions
 
-Four fixed-flow cases were simulated, at target flow rates of \(0.009722\), \(0.015278\), \(0.019444\), and \(0.021389\ \mathrm{m^3/s}\) (35, 55, 70, and 77 m³/h). Each used a rotor speed of 2000 rpm (209.44 rad/s) about global \(Z\). The inlet velocity was axial only, and the outlet static gauge pressure was set to 0 Pa. The target inlet velocities were based on the large inlet boundary area; the rotor-annulus velocities in the preceding table are reference values, not the applied inlet velocities.
+Four fixed-flow cases were simulated, at target flow rates of \(0.009722\), \(0.015278\), \(0.019444\), and \(0.021389\ \mathrm{m^3/s}\) (35, 55, 70, and 77 m³/h). Each used a rotor speed of 2000 rpm (209.44 rad/s) about global \(Z\). The inlet velocity was axial only, and the outlet static gauge pressure was set to 0 Pa. The target inlet velocities were based on the large inlet boundary area; the rotor-annulus velocities in the reference table below are not the applied inlet velocities.
 
-The CFD fan-static quantity was calculated following C5 as \(\Delta p_s=p_{s,2}-p_{0,1}\), using outlet static pressure and inlet total pressure. The exact experimental pressure stations are not identified in the supplied table, so the plotted CFD-to-experiment comparison is approximate.
+The CFD fan-static quantity was calculated following C5 as \(\Delta p_s=p_{s,2}-p_{0,1}\), using outlet static pressure and inlet total pressure. It is compared with the manufacturer fan-static-pressure curve; it is not a comparison with measured performance of the redesigned rotor.
 
-The nozzle \(\Delta p\) values and \(Re_d\) describe the experimental flow-measurement apparatus, not the CFD fan boundary conditions or rotor Reynolds number. The listed \(u(p_f)\) and \(u(q_v)\) are experimental uncertainties.
+The nozzle \(\Delta p\) values and \(Re_d\) in the experimental notebook describe the proposed flow-measurement apparatus, not the CFD fan boundary conditions or rotor Reynolds number. Its uncertainty values are projections for the planned bench, not uncertainties from completed measurements.
 
-D1-D4's design point is 45.6 m³/h and approximately 14.906 Pa, close to the experimental 45.6 m³/h and 14.9 Pa point. Four of the eight experimental flow rates have matching CFD cases in this report; the other experimental points remain reference data only.
+D1-D4 adopts the 45.6 m³/h, 14.906 Pa point from the same manufacturer curve; no measured bench curve is available for comparison.
 
-The [D1 notebook](../1.%20Design/D1_fundamentals_and_dimensional_analysis.ipynb) selects an operating point from the fan's published pressure-flow (P–Q) curve at approximately 2000 rpm. The notebook and [PROJECT.md](../PROJECT.md) list five reference points. The 45.6 m³/h point is the design point used by D1-D4; the other points span lower-flow/high-pressure operation through free delivery. The annular area used to convert flow to rotor-plane velocity follows the [D2 mean-line analysis](../1.%20Design/D2_mean_line_analysis_and_2d_cascade.ipynb).
+The [D1 notebook](../1.%20Design/D1_fundamentals_and_dimensional_analysis.ipynb) and [PROJECT.md](../PROJECT.md) give the five manufacturer-curve reference points at approximately 2000 rpm. They span shut-off to free delivery, with the 45.6 m³/h point used as the D1-D4 design point. The annular area used to convert flow to rotor-plane velocity follows the [D2 mean-line analysis](../1.%20Design/D2_mean_line_analysis_and_2d_cascade.ipynb).
 
 | Case | Reference flow \(Q\) | \(Q\) (m³/s) | Reference static pressure rise \(\Delta p_s\) | Mean axial velocity at rotor annulus |
 |---|---:|---:|---:|---:|
@@ -208,7 +180,7 @@ P_m=|M_z|\,\omega,
 \eta_t=\frac{Q\,\Delta p_0}{P_m}.
 $$
 
-Here \(P_m\) is mechanical shaft power inferred from the rotor moment, not electrical input power. The plotted experimental \(p_{fs}\) values and CFD C5 fan-static values may use different pressure stations; those measurement locations were not identified in the supplied experimental table. The comparison is therefore indicative rather than station-matched.
+Here \(P_m\) is mechanical shaft power inferred from the rotor moment, not electrical input power. The manufacturer curve is a product-level reference, whereas the CFD fan-static value follows the C5 inlet-total/outlet-static definition. The proposed experimental pressure definitions are documented in the Experimental notebook, but no bench measurements are available for a station-matched validation.
 
 The four simulated flow rates provide a partial P–Q comparison, not a complete characteristic from shut-off to free delivery. No BEP was identified from this limited set. The estimated total-pressure rise also affects the calculated efficiency; direct area-averaged total-pressure output would improve those estimates. The available monitors did not include spanwise velocity profiles at hub, RMS, and tip, so detailed D2 velocity-triangle and D3 radial-equilibrium comparisons were outside this report.
 
@@ -218,7 +190,7 @@ The available flow-field images show the 55 m³/h case. The axial-velocity conto
 
 ### Axial-velocity field at \(Q=0.015278\ \mathrm{m^3/s}\)
 
-This result corresponds to the 55.0 m³/h experimental point and shows the axial-flow distribution through the rotor and outlet.
+This result corresponds to the 55.0 m³/h manufacturer-curve reference and proposed test point, and shows the axial-flow distribution through the rotor and outlet.
 
 ![Axial velocity component \(U_z\) for the \(Q=0.015278\ \mathrm{m^3/s}\) run](./Data/Velocity_Z_Q_55m3h.png)
 
@@ -546,28 +518,30 @@ $$
 
 Applying the same efficiency formula gives \(\eta_{t,\mathrm{estimate}}\approx-6.6\%\). This negative value is not a physically meaningful fan efficiency and is excluded from the performance comparison.
 
-At this 77 m³/h operating point, the computed behavior is not understood. The negative C5 fan-static pressure and estimated total-pressure rise conflict with the positive pressure rise shown by the design reference and experiment. This CFD result is therefore considered nonphysical and not representative of the real fan; its cause has not been identified.
+At this 77 m³/h operating point, the computed behavior is not understood. The negative C5 fan-static pressure and estimated total-pressure rise conflict with the positive pressure rise shown by the design and manufacturer references. This CFD result is therefore considered nonphysical and not representative of the real fan; its cause has not been identified.
 
 ### Operating-point comparison
 
-The graph compares the D1/manufacturer static-pressure reference and experimental fan-static-pressure data with the four CFD runs. The CFD fan-static points use the C5 definition \(p_{s,2}-p_{0,1}\); the total-pressure estimates are a separate series and are not interchangeable with \(p_{fs}\). Connecting lines between the CFD points are visual guides, not fitted performance curves.
+The graph compares the manufacturer static-pressure curve and the D1 design point with the four CFD runs. The plotted manufacturer curve is a commercial-product reference, not measured performance of the redesigned rotor. The CFD fan-static points use the C5 definition \(p_{s,2}-p_{0,1}\); the total-pressure estimates are a separate series and are not interchangeable with \(p_{fs}\). Connecting lines between the CFD points are visual guides, not fitted performance curves.
 
 ![Full-fan operating points and pressure-flow references at 2000 rpm](./Data/Full_Fan_Operating_Points.png)
 
-### Comparison with design and experiment
+### Comparison with design and manufacturer reference
 
-D1 gives a static rise of \(14.9061\ \mathrm{Pa}\) at its \(45.6\ \mathrm{m^3/h}\) design point and calculates an idealized total rise of \(16.8500\ \mathrm{Pa}\) (D1 assumes aerodynamic efficiency \(\eta=1\)). Linear interpolation of the D1 static-pressure reference gives approximately \(16.45\), \(12.97\), \(9.87\), and \(8.36\ \mathrm{Pa}\) at the four CFD flows. The corresponding experimental values are 16.5, 13.2, 10.1, and 8.4 Pa.
+D1 selects the \(45.6\ \mathrm{m^3/h}\), \(14.9061\ \mathrm{Pa}\) manufacturer-curve point as its design target and calculates an idealized total rise of \(16.8500\ \mathrm{Pa}\) (D1 assumes aerodynamic efficiency \(\eta=1\)). Linear interpolation of the five manufacturer points in PROJECT.md gives static-pressure references of approximately \(16.45\), \(12.97\), \(9.87\), and \(8.36\ \mathrm{Pa}\) at the actual CFD flow rates of \(35.003\), \(55.007\), \(70.007\), and \(77.010\ \mathrm{m^3/h}\).
 
-The C5 CFD fan-static estimates are \(7.2895\), \(3.6336\), \(-0.7821\), and \(-3.3743\ \mathrm{Pa}\) at \(35.003\), \(55.007\), \(70.007\), and \(77.010\ \mathrm{m^3/h}\). They are about 9.2, 9.6, 10.9, and 11.8 Pa below the experimental values, far beyond the roughly 1% experimental pressure uncertainties. The earlier static-to-static calculations differed from the C5 values by only about 0.0026, 0.0065, 0.0105, and 0.0127 Pa. The pressure-definition correction is necessary for consistency but does not explain the large discrepancy. D1's total-pressure result is an idealized design calculation; the CFD total-pressure values are estimates derived from area-averaged velocity components, not substitutes for the static-pressure comparison.
+The C5 CFD fan-static estimates are \(7.2895\), \(3.6336\), \(-0.7821\), and \(-3.3743\ \mathrm{Pa}\) at those flow rates. They are approximately \(9.16\), \(9.33\), \(10.65\), and \(11.74\ \mathrm{Pa}\) below the interpolated manufacturer curve. The Experimental notebook's uncertainty budget is projected for the proposed test bench and does not describe completed measurements, so it is not used to characterize this gap. The earlier static-to-static calculations differed from the C5 values by only about 0.0026, 0.0065, 0.0105, and 0.0127 Pa. The pressure-definition correction is necessary for consistency but does not explain the large discrepancy. D1's total-pressure result is an idealized design calculation; the CFD total-pressure values are estimates derived from area-averaged velocity components, not substitutes for the static-pressure comparison.
 
-The available data do not establish the cause of the pressure gap. The comparison assumes the experiment was also run at 2000 rpm, although the supplied experimental table does not state its speed. The experimental pressure-tap locations are also unspecified. Confirming those details, documenting the MRF rotation direction and rotor assignment, and reviewing residual and monitor histories would strengthen interpretation. Outlet-flow estimates use the nominal 112 mm diameter; the exact open area or direct flow measurements would improve the mass-balance comparison. A direct area-averaged outlet total-pressure result would improve the total-pressure and efficiency estimates. The simplified axisymmetric casing and 2 mm tip gap may also contribute to differences, but the available evidence does not isolate a cause.
+At the 45.6 m³/h design point, PROJECT.md's proposed-bench calculation estimates a total-pressure rise of about \(16.04\ \mathrm{Pa}\) using an outlet area of \(0.009161\ \mathrm{m^2}\) and air density of \(1.189\ \mathrm{kg/m^3}\). D1's idealized \(16.850\ \mathrm{Pa}\) total rise uses the smaller rotor annulus and a density of \(1.20\ \mathrm{kg/m^3}\). These totals use different area and density conventions and are not directly comparable; the CFD total-pressure rises are also estimates from area-averaged velocity components. The pressure-flow comparison in this report therefore focuses on static pressure.
+
+The available CFD and reference data do not establish the cause of the pressure gap. The manufacturer curve is specified at 2000 rpm, matching the CFD runs and the proposed bench condition, but it describes the commercial fan rather than the redesigned rotor in the simplified CFD domain. The bench's pressure definitions are documented in the Experimental notebook; because no measurements have been taken, a measured, station-matched comparison is not yet available. Documenting the MRF rotation direction and rotor assignment, and reviewing residual and monitor histories, would strengthen interpretation. Outlet-flow estimates use the nominal 112 mm diameter; the exact open area or direct flow measurements would improve the mass-balance comparison. A direct area-averaged outlet total-pressure result would improve the total-pressure and efficiency estimates. The simplified axisymmetric casing and 2 mm tip gap may also contribute to differences, but the available evidence does not isolate a cause.
 
 ## Study limitations and possible refinements
 
-Four fixed-flow cases were simulated, while the supplied experimental table contains eight flow points. Thus, the reported results give a partial P–Q comparison; they do not define the complete fan characteristic or a BEP. The 77 m³/h point is excluded as nonphysical and remains unexplained.
+Four fixed-flow cases were simulated and compared with the five-point manufacturer curve. This is a partial P–Q comparison; it does not define the complete fan characteristic or a BEP. The 77 m³/h point is excluded as nonphysical and remains unexplained. The experimental notebook documents a proposed test plan, but no test measurements are available to validate the CFD results.
 
 The model represents a simplified axisymmetric casing rather than the square commercial frame, and its tip gap is larger than the nominal product clearance. A mesh-refinement study, a more detailed casing and tip-gap representation, direct total-pressure averaging, and additional radial flow-field data could improve agreement and help interpret the results. These refinements were outside the scope of the completed simulation.
 
 ## Conclusion
 
-The completed full-fan CFD study documented the D1-D4 nine-blade rotor in the adapted C4-style domain and evaluated four fixed-flow cases at 2000 rpm. The 35, 55, and 70 m³/h cases produced positive C5 fan-static pressure and estimated total-pressure rise, but their fan-static estimates were substantially below the design and experimental references. The 77 m³/h result showed negative pressure rise and was judged nonphysical. The discrepancy's cause remains unidentified; the report's comparisons and estimates are interpreted in light of the model geometry, available monitor definitions, and the possible refinements noted above.
+The completed full-fan CFD study documented the D1-D4 nine-blade rotor in the adapted C4-style domain and evaluated four fixed-flow cases at 2000 rpm. The 35, 55, and 70 m³/h cases produced positive C5 fan-static pressure and estimated total-pressure rise, but their fan-static estimates were substantially below the manufacturer reference curve. The 77 m³/h result showed negative pressure rise and was judged nonphysical. No experimental measurements are available, and the discrepancy's cause remains unidentified; the report's comparisons and estimates are interpreted in light of the model geometry, available monitor definitions, and the possible refinements noted above.
