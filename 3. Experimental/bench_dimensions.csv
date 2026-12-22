@@ -1,0 +1,18 @@
+id;component;dimensions;requirement/note
+1;Aux. blower (variable speed);Envelope placeholder 160x120x120 mm;Min 110 Pa at 0.025 m3/s, no surge/pulsation (10.2.3)
+2;Iris/gate damper;Ø100 mm, at blower INLET;Throttle for q < ~34 m3/h
+3;Cell straightener;Ø100 mm duct;
+4;Supply duct;Ø100 mm internal, L=200 mm (=2D);Between straightener and plenum (Fig. 17)
+5;Supply plenum;300 x 300 x 300 mm internal, wall 10 mm;Inlet port Ø100 centred on inlet wall
+6;Settling screens (plenum);2 screens at 120 and 150 mm from inlet wall;Verify max velocity <2 m/s or <=125% of mean (9.3)
+7;Nozzle partition;300 x 300 mm, 10 mm plate, nozzle centred (150,150);Nozzle axis parallel to chamber axis (A.4)
+8;Nozzle;Throat Ø48.7 mm (+/-0.001d), L=0.6d=29.2 mm, elliptical entry (Fig. A.3), sharp square exit;4 diameters at 45° within ±0.002d
+9;Test chamber (iTC);300 x 300 x 350 mm internal, wall 10 mm;D3=300 mm
+10;Settling screen (chamber);1 screen at x=150 mm from nozzle plane;≥0.3·D3=90 mm from chamber start
+11;Pressure plane 3;x=230 mm;
+12;Fan wall;10 mm plate at x=350 mm;
+13;Fan under test;120 x 120 x 25 mm, outlet to free space;Supply 12 V, PWM 25 kHz, tach 2 ppr
+14;Free test space;≥600 mm in front of outlet, free cylinder Ø≥340 mm;Table I.1: 2Dh (tube axial)…5Dh
+15;Nozzle taps (plenum);4 wall taps in plenum, 75 mm upstream of partition (placeholder);Confirm position in A.4 of your copy
+16;Sensors;Pt100 at plane 3 (centre), optional 2nd in plenum;
+17;Overall footprint;≈1.7 m length x 0.35 m width x 0.35 m height + instrument table;blower 0.16 + duct 0.25 + plenum 0.32 + chamber 0.37 + free 0.6
