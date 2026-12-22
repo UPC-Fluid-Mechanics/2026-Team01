@@ -8,14 +8,15 @@ We designed a nine-blade rotor for a 120 mm fan using the Noctua NF-A12x25 PWM a
 
 | Revision | Scope | Document |
 |---|---|---|
-| v2.0 · Release 2 | Spanwise blade design, CAD, isolated profile and cascade CFD, test bench and uncertainty analysis | Current document · CFD review pending |
-| Release 1 baseline | Preliminary geometry, mean-line estimates, simulation plan and measurement concept | [Previous PROJECT.md](https://github.com/UPC-Fluid-Mechanics/2026-Team01/blob/40cc1139107d778b03354b1d2b2ec7979de8115d/PROJECT.md) |
+| Release 2 | Rotor geometry and CAD, section CFD, test bench and uncertainty analysis | Current document |
+| Release 1 | Preliminary geometry, mean-line analysis, simulation plan and measurement concept | [Release1 · 5723827](https://github.com/UPC-Fluid-Mechanics/2026-Team01/tree/Release1) |
+| Release 0 | Project definition and initial specifications | [Release0 · d390e50](https://github.com/UPC-Fluid-Mechanics/2026-Team01/tree/Release0) |
 
-The previous link preserves the document as it appeared in the repository snapshot immediately before this update. [File history](https://github.com/UPC-Fluid-Mechanics/2026-Team01/commits/main/PROJECT.md) records individual edits.
+[Published releases](https://github.com/UPC-Fluid-Mechanics/2026-Team01/releases) · [Document history](https://github.com/UPC-Fluid-Mechanics/2026-Team01/commits/main/PROJECT.md)
 
 ## Contents
 
-[1. Team](#1-team-organization) · [2. Reference fan](#2-reference-fan) · [3. Specifications](#3-technical-specifications) · [4. Applications](#4-applications) · [5. Design](#5-rotor-design) · [6. CFD](#6-computational-fluid-dynamics) · [7. Experimental](#7-experimental-study) · [8. Conclusions](#8-conclusions-and-open-work)
+[1. Team](#1-team-organization) · [2. Reference fan](#2-reference-fan) · [3. Specifications](#3-technical-specifications) · [4. Applications](#4-applications) · [5. Design](#5-rotor-design) · [6. CFD](#6-computational-fluid-dynamics) · [7. Experimental](#7-experimental-study) · [8. Conclusions](#8-conclusions-and-open-work) · [9. AI disclosure](#9-use-of-artificial-intelligence)
 
 | Workstream | Main evidence | What it establishes |
 |---|---|---|
@@ -153,7 +154,7 @@ The [refined clearance check](1.%20Design/Noctua_Export/Tables/Clearance_refined
 
 ## 6. Computational fluid dynamics
 
-The results below correspond to the files available on 22 December. Final CFD review is pending. Both studies use the RMS section at one operating condition.
+Both studies use the RMS section at one operating condition.
 
 ### 6.1 Isolated profile
 
@@ -234,4 +235,12 @@ Under the assumed error, the planned points from 26 through 70 m³/h meet the li
 
 The current design defines 26 blade sections and a rotor CAD model. The RMS simulations quantify section loading, with appreciable grid sensitivity in the cascade. The experimental design identifies pressure accuracy as the main obstacle to a defensible full-fan comparison.
 
-Before closing Release 2, incorporate the final CFD review and update Section 6 if the reported values change. Full-rotor performance, the actual BEP and experimental validation remain open.
+Full-rotor performance, the actual BEP and experimental validation remain open.
+
+## 9. Use of artificial intelligence
+
+Martí Buil Llorente, Team Leader and Design Expert, supervised the preparation of this document with assistance from OpenAI ChatGPT. The team used ChatGPT to organise the source material, draft and edit the English text, present equations and tables, and check consistency between the design, CFD and experimental sections.
+
+ChatGPT also assisted with Python code and uncertainty calculations in the experimental notebook. Section 7 distinguishes the assumed pressure accuracy from the manufacturer's specification so readers can assess how that choice affects the conclusions.
+
+The team retains responsibility for the engineering assumptions, technical decisions, interpretation of results and final submission. The linked notebooks, data files and simulation reports provide the basis for reviewing the results.
