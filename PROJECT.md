@@ -1,41 +1,30 @@
-# INDEX:
+# Axial fan for computer cooling
 
-## 1. Team Organization
-### 1.1. Role Assignments
-### 1.2. Group Regulations
-## 2. Axial Fan Introduction: Noctua NF-A12x25 PWM
-## 3. Technical Specifications
-### 3.1. Dimensions
-### 3.2. Performance
-### 3.3. Estimated Power Consumption
-## 4. Applications and Examples from the web
-### 4.1. Main Applications 
-### 4.2. Examples from the web
-## 5. Design of the axial fan
-### 5.1 Specification and dimensionless parameters
-#### 5.1.1 Reference fan and operating point
-#### 5.1.2 Dimensionless parameters (D1)
-### 5.2 Geometry description of all the parts of the axial fan
-### 5.3 Materials and characteristics. Justification
-### 5.4 Mean line analysis (D2)
-#### 5.4.1 Velocity triangles
-#### 5.4.2 Cascade geometry and diffusion factor
-#### 5.4.3 Preliminary blade angles
-#### 5.4.4 Sensitivity and limitations
-### 5.5 Conclusions and next steps
-## 6. CFD planning
-### 6.1. Airfoil simulations
-### 6.2. Cascade Simulations
-### 6.3. Full model simulations
-## 7. Experimentation
-### 7.1. Relevant variables of the axial fan
-### 7.2. Proposed instrumentation for measuring and data acquisition
-### 7.3. ISO 5801:2019 application to the axial fan
+**Advanced Fluid Dynamic Design · Team 01 · Release 2 · 22 December 2026**
 
+We designed a nine-blade rotor for a 120 mm fan using the Noctua NF-A12x25 PWM as the reference. The target is **45.6 m³/h at 14.906 Pa static pressure rise and 2,000 rpm**. The design files define a complete rotor. The simulations cover one radial section, and the proposed test bench has yet to be built.
 
----
+## Revision history
 
-## 1. Team Organization
+| Revision | Scope | Document |
+|---|---|---|
+| v2.0 · Release 2 | Spanwise blade design, CAD, isolated profile and cascade CFD, test bench and uncertainty analysis | Current document · CFD review pending |
+| Release 1 baseline | Preliminary geometry, mean-line estimates, simulation plan and measurement concept | [Previous PROJECT.md](https://github.com/UPC-Fluid-Mechanics/2026-Team01/blob/40cc1139107d778b03354b1d2b2ec7979de8115d/PROJECT.md) |
+
+The previous link preserves the document as it appeared in the repository snapshot immediately before this update. [File history](https://github.com/UPC-Fluid-Mechanics/2026-Team01/commits/main/PROJECT.md) records individual edits.
+
+## Contents
+
+[1. Team](#1-team-organization) · [2. Reference fan](#2-reference-fan) · [3. Specifications](#3-technical-specifications) · [4. Applications](#4-applications) · [5. Design](#5-rotor-design) · [6. CFD](#6-computational-fluid-dynamics) · [7. Experimental](#7-experimental-study) · [8. Conclusions](#8-conclusions-and-open-work)
+
+| Workstream | Main evidence | What it establishes |
+|---|---|---|
+| Design | [D1](1.%20Design/D1_fundamentals_and_dimensional_analysis.ipynb) · [D2](1.%20Design/D2_mean_line_analysis_and_2d_cascade.ipynb) · [D3](1.%20Design/D3_radial_equilibrium_equation.ipynb) · [D4](1.%20Design/D4_blade_and_rotor_design.ipynb) | Operating point, loading distribution and section geometry |
+| CFD | [Isolated profile](2.%20CFD/Profile%20Simulation.md) · [Periodic cascade](2.%20CFD/Data/Cascade/README.md) | Section forces, pressure and sensitivity to mesh refinement |
+| Experimental | [Experimental notebook](3.%20Experimental/Experimental.ipynb) | Instrument requirements, bench dimensions and operating procedure |
+
+## 1. Team organization
+
 To ensure efficient and effective work, the project has been structured into three distinct categories to be covered by group members, in accordance with the project guidelines. Certain rules and regulations have also been established to help maintain an equitable and professional work pace.
 
 ### 1.1. Role Assignments
@@ -52,69 +41,30 @@ To maintain a productive work environment and effective collaboration, the follo
 4. **Decision Making & Conflict Resolution:** Decisions regarding technical and design concepts must be subject to group review. In the event of a disagreement on a specific issue, proposals will be put to a group vote. If no resolution is reached, the Group Leader will make the final decision to ensure progress continues.
 5. **Workload Equity:** All group members must contribute equitably and offer assistance if a designated expert lacks sufficient time. The goal is not merely to complete individual tasks, but to finish the project and deliver work that meets expectations.
 
-## 2. Axial Fan Introduction: Noctua NF-A12x25 PWM
-The axial fan selected for this project is the Noctua NF-A12x25 PWM, a cooling component primarily used for CPUs and other computer hardware. Noctua is one of the most renowned brands in the sector, and this model represents one of the company's most efficient and modern offerings. Constructed using innovative materials such as Sterrox (a liquid-crystal polymer), this model delivers high performance, overcoming some of the limitations associated with earlier axial fans in the industry. The Noctua NF-A12x25 PWM stands out for its excellent high static pressure capabilities and exceptional airflow, while simultaneously significantly reducing noise output, making it an ideal product for industrial and high-performance applications.
+## 2. Reference fan
 
-## 3. Technical Specifications
+The NF-A12x25 PWM provides a commercial pressure–flow curve, frame envelope and speed reference. The project rotor uses newly calculated blade sections. Commercial ratings describe the reference product. The redesigned rotor still requires performance tests.
 
-### 3.1. Dimensions
-- **Width x Height x Depth:** 120 x 120 x 25 mm
-- **Diameter:** 114 mm
-- **Hub Diameter:** 50 mm  
-- **Mounting hole spacing:** 105 x 105 mm
+## 3. Technical specifications
 
-### 3.2. Performance
-- **Maximum rotational speed:** 2000 rpm
-- **Maximum airflow:** 102,1 m3/h
-- **Maximum static pressure:** 2,34 mm H2O
-- **Maximum noise level:** 22,6 dB(A)
-- **Bearing type:** SSO2 (Self-stabilizing oil-pressure bearing)
-- **Impeller material:** Sterrox LCP (Liquid-Crystal Polymer)
-
-### 3.3. Estimated Power Consumption
-- **Typical Voltage:** 12 V
-- **Estimated Power Consumption:** 1,2 W (up to a maximum of 1,68 W at full load)
-- **Connector:** 4-pin PWM
-
-## 4. Applications and Examples from the web
-
-### 4.1. Main Applications 
-Thanks to its optimized P/Q (pressure/airflow) curve in the mid-range, this axial fan is ideally suited for the applications described below: 
-
-- **Liquid cooling radiators (AIO systems or custom loops):** given its high operating static pressure, the Noctua axial fan can effectively force air through dense radiator fins without sacrificing airflow. 
-- **Air-cooled CPU heatsinks:** this model is ideal for "push" or "push-pull" configurations, offering lower noise levels compared to other models on the market. 
-- **Chassis ventilation (case cooling):** this fan delivers excellent performance as an intake fan, as its airflow is capable of overcoming the high airflow resistance created by dust filters or mesh front panels.
-
-### 4.2. Examples from the web
-Below, three exampels of real-world applications documented online are presented to show how efficient this axial fan is:
-
-- **Use with restrictive radiators (for instance, Arctic Liquid Freezer II 240):** Various hardware reviews demonstrate the use of the NF-A12x25 alongside the included NA-AVG1 silicone anti-vibration gasket. This gasket seals the gap between the fan frame and the radiator, channeling all static pressure through the fins without side leakage.
-- **Use as a case fan behind filters (for instance, DeepCool CH510 Mesh):** Acoustic tests prove its effectiveness as a primary intake fan. Thanks to its aerodynamic design, it maintains consistent airflow into the system while keeping noise levels very low (around 31 dB(A) at 1100 RPM).
-- **Replacement on tower-style heatsinks (for instance, Noctua NH-U12A / DeepCool AK400).** It is frequently documented as a replacement for standard fans, leveraging the minimal 0.5 mm clearance between the blade tips and the frame (made possible by the Sterrox material). This prevents turbulence and improves direct heat dissipation through the processor's aluminum fin stack.
-
-
-# 5. Design of the axial fan
-
-## 5.1 Specification and dimensionless parameters
-
-### 5.1.1 Reference fan and operating point
-
-The selected fan is a 120 mm axial fan for electronic cooling, with a nine-blade rotor and PWM speed control.
+### 3.1 Dimensions and drive
 
 | Parameter | Value | Basis |
 |---|---:|---|
-| Maximum rotational speed | 2,000 rpm | Manufacturer |
-| Maximum free-air flow | 102.1 m³/h | Manufacturer |
-| Maximum static pressure | 2.34 mmH₂O | Manufacturer |
-| Rated voltage | 12 V | Manufacturer |
-| Typical / maximum electrical input | 1.20 / 1.68 W | Manufacturer |
-| Maximum acoustic noise | 22.6 dB(A) | Manufacturer |
-| Selected volume flow, $Q$ | 45.6 m³/h | Published P/Q curve |
-| Selected static pressure rise, $\Delta p_s$ | 1.52 mmH₂O = 14.906 Pa | Published P/Q curve |
-| Air density, $\rho$ | 1.20 kg/m³ | Assumed |
-| Dynamic viscosity, $\mu$ | 1.81 × 10⁻⁵ Pa·s | Assumed |
+| Frame without pads | 120 × 120 × 25 mm | Commercial envelope |
+| Frame with pads | 120 × 120 × 27 mm | Commercial envelope |
+| Mounting hole pitch | 105 × 105 mm | Frame interface |
+| Rotor / hub diameter | 108 / 52 mm | Release 2 design |
+| Radial blade span | 28 mm | (108 − 52) / 2 |
+| Blade count | 9 | Rotor design |
+| Drive | 12 V, 4-pin PWM | Commercial reference |
+| Electrical input | 1.20 W typical, 1.68 W maximum | Commercial reference |
 
-The operating point is selected from matched pressure and flow data at approximately 2,000 rpm. It is not claimed to be the best-efficiency point. Maximum flow and maximum static pressure occur at different operating conditions.
+The 114/50 mm diameters used in Release 1 were provisional. All calculations below use the revised rotor. Confirm the casing bore, mounting opening and running clearance against the physical assembly before manufacture.
+
+### 3.2 Performance and selected operating point
+
+The commercial curve pairs flow with static pressure at 2,000 rpm. The highlighted row sets the design target.
 
 | Flow (m³/h) | Static pressure (mmH₂O) |
 |---:|---:|
@@ -124,51 +74,49 @@ The operating point is selected from matched pressure and flow data at approxima
 | 76.5 | 0.87 |
 | 102.1 | 0 |
 
-For the initial lossless Euler calculation, the measured-type static pressure specification is used as a proxy for ideal total pressure rise, $\Delta p_{0,E}\approx\Delta p_s$. This is a modelling assumption, not a physical equivalence. The static fluid-output power is $Q\Delta p_s=0.1888$ W. Actual shaft efficiency cannot be determined from the rated electrical input alone.
+The rated endpoints are 102.1 m³/h at free delivery and 2.34 mmH₂O at shutoff. At the selected intermediate point the static air power is 0.189 W. A power curve is needed to locate the best efficiency point (BEP). The rated electrical input alone cannot establish efficiency at each flow.
 
-### 5.1.2 Dimensionless parameters (D1)
+## 4. Applications
 
-The definitions follow the course notebooks, using the assumed rotor diameter in Section 2 and angular velocity $\Omega=2\pi N/60=209.440$ rad/s.
-
-| Parameter | Definition | Result |
-|---|---|---:|
-| Flow coefficient | $\phi=Q/(\Omega D^3)$ | 0.04082 |
-| Head coefficient (proxy) | $\psi=\Delta p_s/(\rho\Omega^2D^2)$ | 0.02179 |
-| Fluid power coefficient (proxy) | $\hat P_h=\phi\psi$ | 0.00089 |
-| Diameter Reynolds number | $Re_D=\rho c_x D/\mu$ | 11,613 |
-| Specific speed (proxy) | $\Omega_s=\Omega\sqrt Q/(\Delta p_s/\rho)^{3/4}$ | 3.562 |
-| Specific diameter (proxy) | $D_s=D(\Delta p_s/\rho)^{1/4}/\sqrt Q$ | 1.902 |
-
-The Cordier diagram in D1 locates the provisional point at $(D_s,\Omega_s)=(1.902,3.562)$, for comparison with axial-machine design ranges. The location is tentative because of the pressure assumption and does not establish optimum efficiency.
-
-## 5.2 Geometry description of all the parts of the axial fan
-
-| Component / parameter | Geometry or dimension | Basis |
+| Installation | Main resistance | Design implication |
 |---|---|---|
-| Frame | Square, 120 × 120 × 25 mm (without pads) | Manufacturer |
-| Frame with pads | 120 × 120 × 27 mm | Manufacturer |
-| Mounting hole spacing | 105 × 105 mm | Manufacturer |
-| Rotor tip diameter | 114 mm | Release 0 assumption; verify |
-| Hub diameter | 50 mm | Release 0 assumption; verify |
-| Blades | Nine curved, swept blades | Manufacturer description cited in D2 |
-| Nominal radial tip clearance | 0.5 mm | Manufacturer |
-| Inner frame bore | 115 mm if assumed rotor diameter and nominal clearance are combined | Derived, not measured |
-| Blade radial span | 32 mm | Derived from assumed diameters |
-| Hub / motor assembly | Central cylindrical assembly containing motor and bearing | Qualitative; axial dimensions pending |
-| Motor supports | Struts connecting central motor housing to outer frame | Qualitative; count and dimensions pending |
-| Anti-vibration pads | Located at frame corners | Manufacturer |
+| CPU tower heatsink | Narrow fin passages | Compare available pressure with the fin-stack pressure loss. |
+| Liquid cooling radiator | Fins, tubes and bypass gaps | Seal the perimeter and determine the operating point on the system curve. |
+| Filtered case intake | Mesh and dust filter | Check how the flow changes as filter resistance increases. |
 
-The rotor has twisted and swept blades; the chord varies along the span. The apparent frontal width is not necessarily the true section chord. Actual radial chord, thickness, twist, sweep and hub depth require measurements or a suitable geometric reference. The manufacturer CAD download can support dimensional inspection, subject to its stated limitations.
+The planned bare-fan test isolates the rotor and frame from these installation effects.
 
-The assumed annular flow geometry gives:
+## 5. Rotor design
 
-$$r_h=25\,\mathrm{mm},\qquad r_t=57\,\mathrm{mm},\qquad r_m=\sqrt{\frac{r_h^2+r_t^2}{2}}=44.011\,\mathrm{mm}$$
+### 5.1 Operating point and scaling
 
-$$A=\pi(r_t^2-r_h^2)=0.008244\,\mathrm{m^2},\qquad s_m=\frac{2\pi r_m}{Z}=30.726\,\mathrm{mm}$$
+[D1](1.%20Design/D1_fundamentals_and_dimensional_analysis.ipynb) defines the reference scales. At 2,000 rpm the angular speed is 209.44 rad/s. With air density 1.20 kg/m³ and dynamic viscosity 1.81 × 10⁻⁵ Pa·s, the corrected dimensions give the following quantities.
 
-The hub-to-tip ratio is 0.439. The preliminary mean-section chord and blade angles are evaluated in Section 4; these are design estimates, not measured dimensions of the commercial fan. Detailed spanwise geometry will be determined during Release 2.
+| Quantity | Definition | Value |
+|---|---|---:|
+| Annular area | π (rt² − rh²) | 0.007037 m² |
+| Mean axial speed | Q / A | 1.800 m/s |
+| RMS radius | √((rt² + rh²) / 2) | 42.379 mm |
+| Hub-to-tip ratio | rh / rt | 0.4815 |
+| Tip speed | Ω rt | 11.310 m/s |
+| Flow coefficient | Q / (Ω D³) | 0.04801 |
+| Static head coefficient | Δps / (ρ Ω² D²) | 0.02428 |
 
-## 5.3 Materials and characteristics. Justification
+The design model adds 1.944 Pa of annular dynamic pressure to the static target. This gives an ideal total rise of **16.850 Pa**. Section 7 explains the outlet-area convention used in the test procedure.
+
+### 5.2 Mean-line analysis and radial equilibrium
+
+[D2](1.%20Design/D2_mean_line_analysis_and_2d_cascade.ipynb) relates the velocity triangles to blade turning and diffusion. [D3](1.%20Design/D3_radial_equilibrium_equation.ipynb) extends that calculation across the span. The design must pass the specified flow through the annulus while maintaining positive axial velocity and sufficient room between blades.
+
+The selected mixed vortex combines free and forced components.
+
+$$
+c_{\theta 2}(r)=K\left(\frac{1-\lambda}{r}+\lambda\frac{r}{r_m^2}\right)
+$$
+
+D4 carries forward **λ = 0.162584** and a chord regularisation length of **1.00 mm**. The resulting local axial speed rises from 1.116 m/s at the hub to 2.395 m/s at the tip. The RMS section therefore uses 1.824 m/s in CFD, slightly above the annular average.
+
+### 5.3 Materials and structural interfaces
 
 The following material descriptions are based on the manufacturer's specifications. The justification is an engineering interpretation of their function; numerical mechanical properties are not assumed without grade-specific data.
 
@@ -183,262 +131,107 @@ The following material descriptions are based on the manufacturer's specificatio
 
 The small tip clearance is particularly relevant to material selection because deformation of the impeller can reduce the available clearance, while a larger clearance increases leakage. No structural or material-property validation is claimed at this stage.
 
-## 5.4 Mean line analysis (D2)
+### 5.4 Blade sections and loading
 
-### 5.4.1 Velocity triangles
+The Noctua case in [D4, Section 4](1.%20Design/D4_blade_and_rotor_design.ipynb) uses 26 sections. Including drag in the loading balance changes the preferred camber factor from the preliminary 2.6 to **1.5**. The corrected configuration reduces the modelled mean drag coefficient by 4.09% against its baseline while preserving the required loading. This percentage applies to section drag. It cannot be interpreted as a fan efficiency gain.
 
-Assuming incompressible flow, uniform axial velocity and no inlet swirl, the mean-section relations are:
+| Station | Radius (mm) | Chord (mm) | Pitch (mm) | Solidity | Stagger (°) | Camber angle (°) | DF |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hub | 26.000 | 36.955 | 18.151 | 2.036 | 71.496 | 11.730 | 0.499 |
+| RMS | 42.379 | 11.876 | 29.586 | 0.401 | 70.951 | 23.174 | 0.383 |
+| Tip | 54.000 | 9.956 | 37.699 | 0.264 | 70.921 | 23.174 | 0.335 |
 
-$$c_x=Q/A,\qquad U=\Omega r_m,\qquad c_{\theta1}=0,\qquad c_{\theta2}\approx\frac{\Delta p_s}{\rho U}$$
+The hub carries the highest diffusion factor. The stricter DF < 0.30 sensitivity target remains unmet at the three stations above. The large root chord also makes the hub the critical location for adjacent-blade clearance.
 
-$$\beta_1=\tan^{-1}(U/c_x),\qquad \beta_2=\tan^{-1}[(U-c_{\theta2})/c_x]$$
+[Geometry](1.%20Design/Noctua_Export/Tables/Geometry.csv) · [Angles](1.%20Design/Noctua_Export/Tables/Angles.csv) · [Aerodynamics](1.%20Design/Noctua_Export/Tables/Aerodynamics.csv) · [Camber study](1.%20Design/Noctua_Export/Tables/Camber_study.csv)
 
-The relative angles are positive magnitudes measured from the axial direction; they are flow angles, not blade metal angles.
+### 5.5 CAD and clearance
 
-| Quantity | Inlet | Outlet |
-|---|---:|---:|
-| Axial velocity (m/s) | 1.537 | 1.537 |
-| Tangential absolute velocity (m/s) | 0 | 1.348 |
-| Absolute flow angle (°) | 0 | 41.25 |
-| Relative flow angle (°) | 80.536 | 78.953 |
-| Blade speed (m/s) | 9.218 | 9.218 |
+The [refined clearance check](1.%20Design/Noctua_Export/Tables/Clearance_refined.csv) covers 509 radial samples. The smallest adjacent-section gap is 2.243 mm at the hub. This check addresses interference between neighbouring blades. Rotor-to-frame clearance and deformation under load require separate checks.
 
-The relative velocity ratio is $w_2/w_1=0.8581$, above the conventional De Haller threshold of 0.72. The local flow and work coefficients are $c_x/U=0.166696$ and $c_{\theta2}/U=0.146196$, respectively. They use different definitions from the global D1 coefficients.
+[Normalised RMS profile](1.%20Design/Noctua_Export/XYc/17_RMS.csv) · [3D section coordinates](1.%20Design/Noctua_Export/XYZ_mm/) · [CAD export](1.%20Design/CAD/Noctua_Export.zip) · [Rotor STEP](1.%20Design/CAD/Part%20Studio%201%20-%20Noctua_NF-A12x25_Rotor.step)
 
-### 5.4.2 Cascade geometry and diffusion factor
+## 6. Computational fluid dynamics
 
-For the mean-section cascade, $s=30.726$ mm, $l$ is the chord, and $\sigma=l/s$ is solidity. The D2 model uses the Lieblein diffusion factor and a drag coefficient $C_D=0.02$:
+The results below correspond to the files available on 22 December. Final CFD review is pending. Both studies use the RMS section at one operating condition.
 
-$$DF=1-\frac{\cos\beta_1}{\cos\beta_2}+\frac{s}{2l}\cos\beta_1(\tan\beta_1-\tan\beta_2)$$
+### 6.1 Isolated profile
 
-$$\tan\beta_m=\frac{\tan\beta_1+\tan\beta_2}{2}$$
+The [isolated-profile study](2.%20CFD/Profile%20Simulation.md) uses the corrected NACA 65-series section. The D4 reference uses a mean relative speed of 8.297 m/s and a chord Reynolds number of approximately 6,533.
 
-$$C_L=2\frac{s}{l}\cos\beta_m(\tan\beta_1-\tan\beta_2)-C_D\tan\beta_m$$
+| Quantity | D4 | Coarse | Medium | Fine | Fine vs D4 |
+|---|---:|---:|---:|---:|---:|
+| Lift coefficient | 0.5508 | 0.5267 | 0.4887 | 0.4780 | −13.21% |
+| Drag coefficient | 0.0874 | 0.0903 | 0.0877 | 0.0938 | +7.28% |
+| Lift-to-drag ratio | 6.299 | 5.833 | 5.572 | 5.096 | −19.11% |
 
-Adopting $DF\leq0.5$ gives a maximum pitch-to-chord ratio of 4.9663 and a minimum chord of 6.1869 mm. At this minimum, the corrected lift coefficient is 1.4307 (1.5419 without drag). Increasing the chord to 8.5847 mm gives the D2 target $C_L=1.0$.
+The fine-grid convergence indices are 1.29% for lift and 5.55% for drag. Drag shows greater sensitivity to refinement. The isolated section excludes neighbouring blades, radial transport and tip leakage.
 
-| Chord (mm) | Solidity | DF | Corrected $C_L$ | $Re_c$ |
-|---:|---:|---:|---:|---:|
-| 6.1869 | 0.2014 | 0.5000 | 1.4307 | 3,833 |
-| 8.5847 | 0.2794 | 0.4000 | 1.0000 | 5,319 |
-| 9 | 0.2929 | 0.3881 | 0.9487 | 5,576 |
-| 12 | 0.3906 | 0.3265 | 0.6837 | 7,435 |
-| 15 | 0.4882 | 0.2896 | 0.5248 | 9,293 |
-| 20 | 0.6509 | 0.2527 | 0.3658 | 12,391 |
-| 25 | 0.8137 | 0.2305 | 0.2704 | 15,489 |
-| 30 | 0.9764 | 0.2158 | 0.2068 | 18,587 |
+### 6.2 Periodic cascade
 
-![D2 diffusion factor and lift coefficient versus chord]
+The [cascade model](2.%20CFD/Data/Cascade/README.md) represents one pitch at the RMS radius. Steady incompressible RANS with k–ω SST uses a stationary no-slip blade, periodic pitch boundaries and spanwise symmetry. The relative inlet components are (1.824, 8.876, 0) m/s. The outlet gauge pressure is zero. The inlet velocity magnitude of 9.06 m/s gives a chord Reynolds number near 7,000. Transition remains a source of uncertainty at this Reynolds number.
 
-The 9 mm chord is a rounded aerodynamic candidate satisfying both D2 criteria. A 20 mm chord is retained as a geometric alternative for investigation, not as a confirmed commercial blade dimension. Full numerical results are available in the [D2 case table].
+| Mesh | Cells | Δps (Pa) | Fx (mN) | Fy (mN) | Static passage efficiency |
+|---|---:|---:|---:|---:|---:|
+| Coarse | 43,300 | 9.755 | −8.048 | 3.338 | 49.74% |
+| Medium | 87,400 | 13.171 | −10.766 | 3.674 | 61.02% |
+| Fine | 168,700 | 10.909 | −9.079 | 3.304 | 56.19% |
 
-### 5.4.3 Preliminary blade angles
+![Medium-grid gauge pressure in the periodic RMS passage](2.%20CFD/Data/Cascade/figures/pressure.webp)
 
-Using the Carter deviation correlation and zero-incidence assumption implemented in D2, the estimated metal angles and camber are:
+*Medium mesh, iteration 1,000. The leading-edge pressure rise and suction-side depression illustrate local blade loading.* [Relative velocity field](2.%20CFD/Data/Cascade/figures/velocity.webp)
 
-| Chord (mm) | Inlet metal angle (°) | Outlet metal angle (°) | Camber angle (°) | Deviation (°) | Stagger (°) |
-|---:|---:|---:|---:|---:|---:|
-| 8.5847 | 80.536 | 74.586 | 5.950 | 4.366 | 77.561 |
-| 9 | 80.536 | 74.946 | 5.590 | 4.007 | 77.741 |
-| 20 | 80.536 | 77.486 | 3.050 | 1.466 | 79.011 |
+The reported means cover iterations 801–1,000. Force and pressure monitors vary by less than 0.45%, yet the final pressure residuals exceed the requested tolerance of 10⁻⁶. The pressure rise falls by 17.17% between medium and fine grids after increasing on the first refinement. This reversal prevents a monotonic convergence estimate. The two-grid pressure GCI of 66.86% assumes second order and serves only as a diagnostic.
 
-These are preliminary circular-arc-style geometric estimates; the low chord Reynolds numbers and the sensitivity of the deviation correlation limit their reliability. They are not final CAD inputs.
+**Interpretation.** The 10.909 Pa fine-grid result describes a periodic section. The 14.906 Pa target describes a complete fan. Their difference cannot establish the rotor prediction error. Likewise, the passage efficiency uses mechanical work inferred from tangential force, whereas the bench uses electrical input.
 
-### 5.4.4 Sensitivity and limitations
+**Reproduction.** Run [CFD_RMS_Final.ipynb](2.%20CFD/Data/Cascade/CFD_RMS_Final.ipynb) beside [Resultados.zip](2.%20CFD/Data/Cascade/Resultados.zip). Keep the inner archive compressed. [Monitor histories](2.%20CFD/Data/Cascade/figures/monitors.png)
 
-| Assumed ideal pressure / static pressure | Outlet relative angle (°) | Minimum chord (mm) | Chord for $C_L=1$ (mm) |
-|---:|---:|---:|---:|
-| 0.8 | 79.310 | 4.587 | 6.754 |
-| 1.0 | 78.953 | 6.187 | 8.585 |
-| 1.2 | 78.571 | 8.061 | 10.478 |
+### 6.3 Full rotor
 
-The sensitivity factors are hypothetical, not measured efficiencies. The calculations satisfy the internal Euler and cascade balance checks in D2, but do not establish the actual fan performance. Radial variation, tip leakage, profile losses, and three-dimensional effects are not resolved by this mean-line model.
+The current CFD files cover one section and one flow condition. Full-rotor calculations would need to capture radial redistribution, hub and casing effects, and tip leakage over several flow rates before a numerical fan curve could be compared with the bench.
 
-## 5.5 Conclusions and next steps
+## 7. Experimental study
 
-Release 1 establishes the operating point, dimensionless parameters, preliminary component geometry, material rationale and mean-section cascade estimates. Remaining geometry measurements should be recorded when available, particularly rotor and hub diameters, blade dimensions and motor supports. The pressure assumption must be reviewed before finalising the rotor design.
+### 7.1 Test bench and instrumentation
 
-Release 2 will address radial analysis, mean-line corrections, blade and rotor design, and expected overall performance. No definitive radial loading or final CAD geometry is selected in this second release.
+The [experimental notebook](3.%20Experimental/Experimental.ipynb) documents a theoretical Category A installation under UNE-EN ISO 5801:2019. The fan draws air from a settling chamber and discharges freely. All values below are projected uncertainties. No measurements have been taken.
 
+| Measurement | Proposed equipment | Use |
+|---|---|---|
+| Nozzle and chamber pressure | Two WIKA CPC2000 channels, 0–100 Pa | Flow and static pressure rise |
+| Air properties | Vaisala PTB110, HMP60 and four-wire Class A Pt100 | Moist-air density |
+| Speed | Two tachometer pulses per revolution and NI-9401 | Hold 2,000 rpm by PWM |
+| Electrical power | 1 Ω shunt, 2:1 voltage divider and NI-9205 | Average terminal voltage and current |
 
-## 6. CFD Planning
-Three different types of simulations will be executed to aid and verify our design choices. These will be the following: 
+A variable-speed blower and iris control the flow through a straightener, a 100 mm duct and a 300 mm cubic plenum. An elliptical 48.7 mm nozzle feeds the 300 × 300 × 350 mm chamber. Its predicted pressure drop is 30 Pa at the design flow. The screen and pressure plane lie 150 and 230 mm downstream of the nozzle. The fan discharges into at least 600 mm of free space.
 
-### 6.1. Airfoil simulations:
-CAD description:
+### 7.2 Pressure and efficiency definitions
 
-The CAD will be the selected airfoil with it’s design characteristics. Including profile (NACA 65), chord measurements and design length.
+The bench calculates dynamic pressure using the circular outlet area of 0.009161 m² and a laboratory density of 1.189 kg/m³. At the reference flow this gives 1.14 Pa and a total pressure rise of about **16.04 Pa**. The design calculation uses the smaller annulus and a density of 1.20 kg/m³. Both use the same static target. Compare static pressure first, then reconcile areas and densities before comparing total pressures.
 
-Mesh description:
+### 7.3 Uncertainty and proposed test points
 
-The mesh will be designed balancing two factors. On one side we aim to obtain the necessary accuracy and definition of results to verify and aid our design. On the other side we want to optimize computational cost so that we are more nimble in our iterative design process. This is why we will discretize different parts of our mesh.
+The following relative uncertainties assume **±0.1 Pa per pressure channel**. The [WIKA CT 27.51 data sheet, page 2](https://www.wika.com/media/Data-sheets/Calibration/Pressure-controllers/ds_ct2751_en_co.pdf#page=2) specifies **±0.3 Pa** for the selected 0–1 mbar range.
 
-Surrounding our airfoil and following it’s closest flow downstream we will create a region refinement. This zone will use level 4 refinement, and will allow us to understand how the flow behaves after interacting with the fan. 
+| Flow (m³/h) | Fan pressure | Flow | Air power | Overall efficiency | Purpose |
+|---|---:|---:|---:|---:|---|
+| 45.6 | 0.85% | 1.23% | 1.50% | 1.51% | Design point |
+| 70 | 1.25% | 1.22% | 1.75% | 1.76% | Provisional BEP proxy |
+| 75 | 1.41% | 1.22% | 1.87% | 1.88% | Exploratory point |
 
-It will also be necessary to refine the surface of the airfoil and the boundary layer around it. For the surface we will use level 5. For the boundary layer we will use a changing refinement, in SimScale this tool is called “Inflate Boundary Layer”, and will allow us to create refinement that decreases when getting further away from our airfoil. 
+Under the assumed error, the planned points from 26 through 70 m³/h meet the listed flow, fan pressure and air power limits. At 75 m³/h the pressure uncertainty exceeds 1.4%. With the specified ±0.3 Pa, the estimated fan pressure uncertainty reaches 1.96% at the design point and the chamber channel fails its criterion throughout the planned sweep. Instrument selection or calibration must establish the required accuracy before claiming compliance.
 
-Boundary conditions:
+### 7.4 Operating procedure
 
-The most important boundary condition of these simulations will be the free-stream velocity and it’s direction. The axial velocity in the fan is 1,537m/s. Due to the chosen angle of attack the components of our velocity boundary condition will be the following. 
-Vx = 1,516 m/s
-Vy = 0.2527 m/s
-The velocity boundary condition will be applied in the surrounding walls of our domain. 
-Because of the aims of this simulation we are able to apply symmetry boundary conditions in the front and back walls of the domain. This is an efficient way of reducing computational cost.
-The airfoil itself will have a wall boundary condition (No-slip). We will use Wall-Functions to resolve the flow close to our surface. 
+1. Inspect the nozzle and seals, verify chamber uniformity and check instrument calibration.
+2. Warm up and zero both pressure channels. Set 12 V and adjust PWM to 2,000 rpm.
+3. Sweep from 75 to 26 m³/h. Repeat 45.6 m³/h at the beginning and end to assess repeatability.
+4. Record at least 60 seconds at 1 Hz once stable. Save the raw readings, ambient conditions and calibration details.
+5. Calculate flow, fan pressure, electrical input and efficiency at each point. Plot uncertainty bars and locate the maximum measured efficiency if the tested range brackets it.
 
-### 6.2. Cascade Simulations:
+## 8. Conclusions and open work
 
-CAD description:
+The current design defines 26 blade sections and a rotor CAD model. The RMS simulations quantify section loading, with appreciable grid sensitivity in the cascade. The experimental design identifies pressure accuracy as the main obstacle to a defensible full-fan comparison.
 
-This second simulation will use the same CAD model as the first one. Our airfoil of choice with all it’s characteristics. In this case we will introduce the airfoil at the stagger angle (77.896°). 
-
-Mesh description:
-
-The mesh for this simulation will be similar to the mesh described before, but due to the direction of our flow we will modify the geometry of the region refinement. 
-
-Boundary conditions:
-
-Because we aim to understand the effects on the airflow of the cascade of airfoils we will have to set up periodic boundary conditions on the top and bottom of our domain. This way the influence on the state of the flow produced by one fin affects the next, therefore providing us with information on the full rotation of our fan. 
-
-The velocity inlet boundary condition will be set up at a relative angle of (b1 (80,536°) - Stagger (77.896°) = 2.64°. Therefore:
-Vx =0.070 m/s
-Vy = 1.53536 m/s
-
-Symmetrys will be applied in the front and back sections of our domain. The same way as in the previous types of simulations. 
-
-In this case we will use the pressure outlet boundary condition in the most downstream section of our domain. 
-
-### 6.3. Full model simulations:
-
-CAD description:
-
-The full model simulations will incorporate the CAD of the full fan. This includes casing, center fan structure and the designed 9 airfoils.
-
-Mesh description:
-
-Meshing will be developed with the same objectives in mind, but due to the complexity of this simulations it will also require an iterative process to understand the shortcomings of our initial meshes. 
-
-Boundary conditions:
-
-A velocity inlet will be defined with the mentioned axial velocity. Our idea is to iterate with this velocity to find our ideal performance points. A pressure outlet will also be defined. No-slip conditions will be applied on our airfoils and fan structures, therefore setting them up as walls. The rotating speed of the reference frame will also be applied, therefore simulation the movement in our fan.
-
-
-Each of these types of simulations will be performed through an iterative process. We will do our first runs using the designed parameters and will subsequently iterate until reaching the desired performance outcomes. We will also perform Grid Convergence Studies to determine if our results are converged. 
-
-## 7. Experimentation
-To test the design of the fan and validate the CFD results we must design the experimental procedure to evaluate our axial fan and see if it is in compliance with the UNE-EN ISO 5801:2019. For these release we do not need to construct the whole test-bench, we need to define the following points: 
-
-### 7.1. Relevant variables of the axial fan
-
-To select all the instrumental devices for the measurements and the data aquisition must be taken into account from the BEP:
-
-| Quantity | Reference Value |
-| :--- | :--- |
-| Reference volumetric flow rate | 45.6 m³/h = 0.012667 m³/s |
-| Published static-pressure rise | 14.91 Pa |
-| Reference rotational speed | 2,000 rpm |
-| Status | Selected study point; not a demonstrated best efficiency point |
-
-With these reference variables we can select the quantities to be measured with our measurement devices.
-
-| Quantity | Symbol and Unit | Purpose |
-| :--- | :--- | :--- |
-| Differential pressure across the nozzles | $\Delta p_n$, $\text{Pa}$ | Determine airflow rate |
-| Chamber pressure relative to ambient | $p_{e3}$, $\text{Pa}$ | Determine fan pressures according to the test configuration |
-| Air temperature | $T$, $\text{K}$ or $^\circ\text{C}$ | Determine air properties |
-| Atmospheric pressure | $p_a$, $\text{Pa}$ | Determine density and absolute pressures |
-| Relative humidity | $h_{\text{rel}}$, $\%$ | Account for moist-air composition |
-| Rotational speed | $n$, $\text{rpm}$ | Control and document the test condition |
-| Electrical power input | $P_{el}$, $\text{W}$ | Determine electrical consumption and overall efficiency |
-| Torque, if mechanical power is measured | $\tau$, $\text{N}\cdot\text{m}$ | Determine shaft power |
-
-### 7.2. Proposed instrumentation for measuring and data acquisition
-- Flow rate measurement
-
-Airflow will be determined using a rounded-entry nozzle system installed in an inlet chamber. A multi-nozzle arrangement is proposed so that different active throat areas can be selected over the operating range.
-This approach is consistent with the Category A inlet-chamber method introduced in E3. The nozzle profile, throat dimensions, installation and discharge-coefficient calculation must follow the applicable requirements of ISO 5801 Annex A. A generic bellmouth opening cannot be treated as a standardised measuring nozzle without this verification.
-The final calculation will use the complete expression applicable to the selected geometry, including the relevant coefficients, corrections and validity limits. Nozzle number and dimensions will be established during detailed bench design.
-To measure the airflow, the air passes through a nozzle, it accelerates and its static pressure decreases. The resulting pressure difference is related to the mass flow rate through the nozzle. Measuring this pressure difference, together with nozzle geometry and air density, allows the airflow to be calculated. ISO 5801 provides the applicable methods in Annex A.
-
-- Pressure Measurement
-
-Two independent differential-pressure channels are required:
-
--- Differential pressure across the nozzle system, used to calculate airflow.
-
--- Chamber pressure relative to ambient, used to determine fan pressure according to the selected configuration.
-
-The WIKA CPC2000 is proposed as a candidate instrument for steady-state differential-pressure measurement, operating in measurement mode. It contains an internal pressure sensor, display and USB/RS-232 communication. Pressure is transmitted from the bench through pneumatic tubing; no additional pressure transmitter is required in series with the instrument. It will only be needed to connect to a computer so we can share the readings of the instrument.
-For the fan-pressure channel, the 0–1 mbar configuration, equivalent to 0–100 Pa, is a candidate. Its specified accuracy is 0.3% of span, equivalent to 0.3 Pa. WIKA defines this specification with a coverage factor of k=2, subject to the conditions stated in its documentation. This is an instrument specification, not the uncertainty of the complete pressure-measurement chain.
-One CPC2000 provides one differential-pressure measurement, not two independent simultaneous channels. So we would need two CPC2000 to capture the two independent differential-pressure channels.
-
-For atmospheric pressure, ambient barometric pressure (pa) is measured using a Vaisala PTB110 electronic barometer, which employs a silicon capacitive absolute pressure sensor (BAROCAP). This instrument covers an absolute pressure range of 500 to 1100 hPa (50,000 to 110,000 Pa), fully encompassing expected laboratory atmospheric variations. According to the manufacturer's datasheet, it provides a total accuracy of ±0.3 hPa (±30 Pa) at 20 °C and ±0.6 hPa (±60 Pa) across the 0 to 40 °C temperature range, incorporating internal temperature compensation between -40 °C and +60 °C. For seamless data acquisition, the barometer provides a linear 0 to 5 V DC analog output signal wired directly into an analog input channel of the NI cDAQ system, enabling continuous automated logging of barometric pressure alongside temperature and humidity.
-
-- Air Temperature Measurement:
-
-Air temperature will be measured using a Type T thermocouple with an exposed welded junction. A specific candidate is the Pico Technology SE046, which has PTFE insulation and a 1 m cable. Its exposed junction is suitable for gas-temperature measurements. Has a ±0.2% accuracy of reading and ±0.5 °C.
-In the proposed NI-based architecture, the thermocouple will be connected to an NI-9211 thermocouple input module, with suitable Type T connections and correct polarity. The NI-9211 provides cold-junction compensation and thermocouple measurement functions.
-
-- Relative humidity measurement:
-
-Relative humidity will be measured using a Vaisala HMP60 probe. The proposed configuration uses a 0–5 V analogue output connected to an NI-9205 voltage-input module.
-For this output configuration, the probe requires an 8–28 V DC supply; a regulated 12 V supply is therefore suitable, provided that the wiring and electrical references are correctly implemented.
-The manufacturer specifies a typical humidity accuracy of ±3 percentage points of relative humidity over 0–90% RH at 0–40 °C.
-
-- Rotational speed (n) and electrical power (Pel):
-
-If the Noctua motor and electronics are used, rotational speed will be obtained from the tachometer output. The tachometer output and PWM control input are separate signals.
-Noctua specifies an open-collector tachometer output with two pulses per revolution. A pull-up resistor to a voltage compatible with the acquisition input is therefore required. The tachometer wire must not be described as an independently generated 5 V square-wave output.
-For two pulses per revolution:
-
-where 𝑛 is in rpm and 𝑓 is in Hz.
-
-The signal will be routed through an NI-9401 digital module to a counter in the cDAQ chassis. A fixed accuracy of ±2 rpm is not claimed at this stage. The achievable uncertainty depends on the counting method, timebase, observation interval and signal quality.
-A Keysight E36312A bench power supply is proposed to power the fan. The nominal supply setting does not replace a measurement of the actual voltage at the fan terminals.
-Current may be determined using a precision shunt resistor and a differential voltage measurement:
-
-For the proposed 0.1 Ω shunt, a current of 0.10 A produces a voltage drop of 10 mV. The acquisition range and wiring must therefore be suitable for low-level voltage measurements.
-The shunt tolerance alone does not determine current-measurement uncertainty. The voltage-input offset, gain error, noise, resistor temperature dependence and connections must also be considered.
-The NI-9205 has a maximum selectable input range of ±10 V. Therefore, the nominal 12 V fan supply must not be measured directly on this range. A characterised voltage divider, a suitable higher-range input or a separate voltage-measuring instrument is required. Fan terminal voltage will be measured through a characterised voltage divider connected to an NI-9205 input. Current will be determined from the differential voltage across the shunt resistor. Divider ratio, resistor specifications, grounding and measurement uncertainty will be established during detailed design.
-
-- Data-acquisition architecture
-
-| Component | Function |
-|---|---|
-| cDAQ-9174 | USB chassis with four module slots and internal counters |
-| NI-9211 | Thermocouple acquisition with cold-junction compensation |
-| NI-9205 | Analogue voltage acquisition for humidity, shunt voltage and appropriately conditioned signals |
-| NI-9401 | Digital interface for tachometer pulses |
-| Computer | Data logging, instrument communication and post-processing |
-
-A scheme lay out for understanding the connectivity of the quantity mesurments and the data aquisition devices is presented:
-
-<img width="677" height="450" alt="image" src="https://github.com/user-attachments/assets/c88665eb-651f-4430-bcef-309e3c462940" />
-
-Summary list of instruments used:
-
-| Measured Quantity | Selected Instrument | Specification |
-| :--- | :--- | :--- |
-| Differential pressure ($\Delta p_n, p_{e3}$) | **WIKA CPC2000** (Low-pressure module) $\times 2$ | $0\text{ to }100\text{ Pa}$ ($0\text{ to }1\text{ mbar}$), $\pm 0.3\%\text{ FS}$ |
-| Barometric pressure ($p_a$) | **Vaisala PTB110** | $500\text{ to }1100\text{ hPa}$ ($50\text{ to }110\text{ kPa}$), $\pm 0.3\text{ hPa}$ at $20^\circ\text{C}$ |
-| Air temperature ($T_a$) | **Pico Technology SE046** Type T Thermocouple | $0^\circ\text{C}\text{ to }50^\circ\text{C}$, $\pm 0.2\%$ of reading and $\pm 0.5^\circ\text{C}$ |
-| Relative humidity ($h_{\text{rel}}$) | **Vaisala HMP60** Capacitive RH Probe | $0\text{ to }100\%\text{ RH}$, $\pm 3.0\%\text{ RH}$ |
-| Rotational speed ($n$) | Fan tachometer output, 2 pulses/revolution, with pull-up resistor and cDAQ counter acquisition.  | $0\text{ to }3000\text{ rpm}$ |
-| Voltage / Current ($V, I$) | **Keysight E36312A** DC Supply + $0.1\,\Omega$ Shunt | $12\text{ V}$ / $0\text{ to }0.5\text{ A}$ |
-| Shaft torque ($\tau$) *(optional)* | **FUTEK TFF400** Reaction Torque Sensor | $0\text{ to }0.05\text{ N}\cdot\text{m}$, $\pm 0.2\%\text{ FS}$ |
-
-### 7.3. ISO 5801:2019 application to the axial fan
-
-A. Fan Installation Categories and Project Selection (Clauses 5 & 6)
-UNE-EN ISO 5801:2019 classifies fan test configurations into four standardized installation categories depending on the presence of ducting at the inlet and outlet:
-- Category A: Free inlet and free outlet (no ducts connected to either side).
-- Category B: Free inlet and ducted outlet (standardized airway on the discharge side).
-- Category C: Ducted inlet and free outlet (standardized airway on the suction side).
-- Category D: Ducted inlet and ducted outlet (standardized airways on both sides).
-
-Category for our project:
-Since the GPU fan is tested without a heat sink or attached ducts (drawing air from an open ambient environment and discharging directly to the atmosphere), our mounting configuration corresponds to Installation Category A (Free inlet, free outlet), tested using a Type 2 / Category A Inlet Chamber.
-
-
-
-
+Before closing Release 2, incorporate the final CFD review and update Section 6 if the reported values change. Full-rotor performance, the actual BEP and experimental validation remain open.
