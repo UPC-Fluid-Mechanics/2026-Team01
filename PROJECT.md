@@ -2,13 +2,13 @@
 
 **Advanced Fluid Dynamic Design · Team 01 · Release 2 · 22 December 2026**
 
-We designed a nine-blade rotor for a 120 mm fan using the Noctua NF-A12x25 PWM as the reference. The target is **45.6 m³/h at 14.906 Pa static pressure rise and 2,000 rpm**. The design files define a complete rotor. The simulations cover one radial section, and the proposed test bench has yet to be built.
+We designed a nine-blade rotor for a 120 mm fan using the Noctua NF-A12x25 PWM as the reference. The target is **45.6 m³/h at 14.906 Pa static pressure rise and 2,000 rpm**. The design files define a complete rotor. We evaluated the RMS section and simulated the complete rotor at four imposed flow rates. The proposed test bench has yet to be built.
 
 ## Revision history
 
 | Revision | Scope | Document |
 |---|---|---|
-| Release 2 | Rotor geometry and CAD, section CFD, test bench and uncertainty analysis | Current document |
+| Release 2 | Rotor geometry and CAD, section and full-fan CFD, test bench and uncertainty analysis | Current document |
 | Release 1 | Preliminary geometry, mean-line analysis, simulation plan and measurement concept | [Release1 · 5723827](https://github.com/UPC-Fluid-Mechanics/2026-Team01/tree/Release1) |
 | Release 0 | Project definition and initial specifications | [Release0 · d390e50](https://github.com/UPC-Fluid-Mechanics/2026-Team01/tree/Release0) |
 
@@ -21,7 +21,7 @@ We designed a nine-blade rotor for a 120 mm fan using the Noctua NF-A12x25 PWM a
 | Workstream | Main evidence | What it establishes |
 |---|---|---|
 | Design | [D1](1.%20Design/D1_fundamentals_and_dimensional_analysis.ipynb) · [D2](1.%20Design/D2_mean_line_analysis_and_2d_cascade.ipynb) · [D3](1.%20Design/D3_radial_equilibrium_equation.ipynb) · [D4](1.%20Design/D4_blade_and_rotor_design.ipynb) | Operating point, loading distribution and section geometry |
-| CFD | [Isolated profile](2.%20CFD/Profile%20Simulation.md) · [Periodic cascade](2.%20CFD/Data/Cascade/README.md) | Section forces, pressure and sensitivity to mesh refinement |
+| CFD | [Isolated profile](2.%20CFD/Profile%20Simulation.md) · [Periodic cascade](2.%20CFD/Data/Cascade/README.md) · [Full fan](2.%20CFD/Full%20Fan%20Simulation.md) | Section loading, grid sensitivity and four full-fan operating points |
 | Experimental | [Experimental notebook](3.%20Experimental/Experimental.ipynb) | Instrument requirements, bench dimensions and operating procedure |
 
 ## 1. Team organization
@@ -154,7 +154,7 @@ The [refined clearance check](1.%20Design/Noctua_Export/Tables/Clearance_refined
 
 ## 6. Computational fluid dynamics
 
-Both studies use the RMS section at one operating condition.
+Sections 6.1 and 6.2 examine the RMS section at one operating condition. Section 6.3 evaluates the complete nine-blade rotor at four imposed flow rates.
 
 ### 6.1 Isolated profile
 
@@ -190,7 +190,45 @@ The reported means cover iterations 801–1,000. Force and pressure monitors var
 
 ### 6.3 Full rotor
 
-The current CFD files cover one section and one flow condition. Full-rotor calculations would need to capture radial redistribution, hub and casing effects, and tip leakage over several flow rates before a numerical fan curve could be compared with the bench.
+The [full-fan CFD report](2.%20CFD/Full%20Fan%20Simulation.md) documents four simulations at **2,000 rpm**. Each run imposes axial flow at the 432 mm inlet and fixes the outlet static gauge pressure at 0 Pa. The resulting pressure rise is the quantity compared with the reference fan.
+
+The C4-based model places the 108 mm rotor inside a 112 mm circular duct. The resulting 2 mm radial tip gap is four times the nominal commercial clearance. The axisymmetric casing omits the square frame and motor supports. A 110 mm diameter, 23 mm long multiple reference frame (MRF) zone surrounds the rotor. The mesh contains 715,355 volume elements. The refinement study in Section 6.2 applies only to the cascade.
+
+[MRF geometry](2.%20CFD/Data/MRF_Cylinder_Setup.png) · [Axial velocity at 55 m³/h](2.%20CFD/Data/Velocity_Z_Q_55m3h.png)
+
+#### Pressure and power definitions
+
+We average the last 50 of 1,000 monitor samples per run. With uniform axial inlet flow and a density of 1.196 kg/m³, the C5 fan-static pressure is
+
+$$
+\Delta p_{fs}=p_{s,2}-p_{0,1}\approx p_{s,2}-\left(\overline{p}_{s,1}+\tfrac12\rho\overline{U}_{z,1}^{\,2}\right).
+$$
+
+The outlet total pressure estimate uses the squared magnitude of the area-averaged velocity. This approximation can underestimate kinetic pressure when the outlet flow varies across the duct or has opposing swirl components. We calculate shaft power from the rotor moment and estimate total efficiency using the inlet volume flow.
+
+$$
+P_m=|\overline{M}_z|\,\Omega,\qquad
+\eta_t\approx\frac{Q\,\Delta p_{0,\mathrm{est}}}{P_m}.
+$$
+
+#### Operating points at 2,000 rpm
+
+The reference column uses linear interpolation of the commercial curve in Section 3.2 at each calculated inlet flow. All pressure values are in Pa.
+
+| Inlet flow (m³/h) | Reference static | CFD fan-static | CFD total rise (est.) | Shaft power (W) | Total efficiency (est.) |
+|---:|---:|---:|---:|---:|---:|
+| 35.003 | 16.45 | 7.2895 | 7.9612 | 0.27072 | 28.6% |
+| 55.007 | 12.97 | 3.6336 | 5.1498 | 0.26036 | 30.2% |
+| 70.007 | 9.87 | −0.7821 | 1.5922 | 0.20823 | 14.9% |
+| 77.010 | 8.36 | −3.3743 | −0.5343 | 0.17353 | Excluded |
+
+![Full-fan operating points and commercial pressure–flow reference at 2,000 rpm](2.%20CFD/Data/Full_Fan_Operating_Points.png)
+
+*The connecting lines guide the eye. The four simulations do not establish a complete fan curve.*
+
+At **70 m³/h**, the inlet total gauge pressure is approximately +0.7821 Pa. Subtracting it from the zero outlet static gauge pressure gives **−0.7821 Pa**. The estimated outlet kinetic pressure of 2.3743 Pa brings the total rise to **+1.5922 Pa**. At **77 m³/h**, both rises are negative. We retain that run for diagnosis and exclude it from the efficiency comparison because its behaviour remains unexplained.
+
+The three retained points fall approximately 9.16–10.65 Pa below the commercial static curve. Correcting inlet static pressure to total pressure changes these values by at most 0.011 Pa. That correction cannot explain the gap. The effects of casing geometry, tip leakage and numerical resolution have yet to be isolated.
 
 ## 7. Experimental study
 
@@ -233,9 +271,11 @@ Under the assumed error, the planned points from 26 through 70 m³/h meet the li
 
 ## 8. Conclusions and open work
 
-The current design defines 26 blade sections and a rotor CAD model. The RMS simulations quantify section loading, with appreciable grid sensitivity in the cascade. The experimental design identifies pressure accuracy as the main obstacle to a defensible full-fan comparison.
+The 26 blade sections define a complete nine-blade rotor. The cascade study shows that the local pressure prediction remains sensitive to mesh resolution. The full-fan model predicts lower static pressures than the commercial reference across the sampled flows. **The 45.6 m³/h design point lies between two runs and was not simulated directly.** The calculations therefore leave the 14.906 Pa target unverified.
 
-Full-rotor performance, the actual BEP and experimental validation remain open.
+The highest retained estimate of total shaft-based efficiency is 30.2% at 55 m³/h. The sparse sampling and approximate outlet pressure prevent identification of the BEP. The 70 m³/h point in Section 7 remains an assumption for instrument sizing. The bench will measure electrical input, so its overall efficiency will also include motor and drive losses.
+
+The next checks are to verify MRF rotation and rotor assignment, inspect residuals and mass balance, and repeat the design flow with mesh refinement and direct total-pressure averaging. A physical comparison requires calibrated low-pressure channels and consistent pressure stations. The commercial curve provides a benchmark until measurements of the redesigned rotor are available.
 
 ## 9. Use of artificial intelligence
 
