@@ -186,8 +186,6 @@ The reported means cover iterations 801–1,000. Force and pressure monitors var
 
 **Interpretation.** The 10.909 Pa fine-grid result describes a periodic section. The 14.906 Pa target describes a complete fan. Their difference cannot establish the rotor prediction error. Likewise, the passage efficiency uses mechanical work inferred from tangential force, whereas the bench uses electrical input.
 
-**Reproduction.** Run [CFD_RMS_Final.ipynb](2.%20CFD/Data/Cascade/CFD_RMS_Final.ipynb) beside [Resultados.zip](2.%20CFD/Data/Cascade/Resultados.zip). Keep the inner archive compressed. [Monitor histories](2.%20CFD/Data/Cascade/figures/monitors.png)
-
 ### 6.3 Full rotor
 
 The [full-fan CFD report](2.%20CFD/Full%20Fan%20Simulation.md) documents four simulations at **2,000 rpm**. Each run imposes axial flow at the 432 mm inlet and fixes the outlet static gauge pressure at 0 Pa. The resulting pressure rise is the quantity compared with the reference fan.
